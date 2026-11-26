@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>Hotdog Font — Color Font Preview</title>
+<style>
+  @font-face {
+    font-family: 'CustomFont';
+    src: url('./CustomFont-Light.ttf') format('truetype'),
+         url('./CustomFont-Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'CustomFont Mustard Layer';
+    src: url('./CustomFontMustardLayer-Light.ttf') format('truetype'),
+         url('./CustomFontMustardLayer-Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'CustomFont Mustard';
+    src: url('./CustomFontMustard-Light.ttf') format('truetype'),
+         url('./CustomFontMustard-Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'CustomFont';
+    src: url('./CustomFont-Regular.ttf') format('truetype'),
+         url('./CustomFont-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'CustomFont Mustard Layer';
+    src: url('./CustomFontMustardLayer-Regular.ttf') format('truetype'),
+         url('./CustomFontMustardLayer-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'CustomFont Mustard';
+    src: url('./CustomFontMustard-Regular.ttf') format('truetype'),
+         url('./CustomFontMustard-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'CustomFont';
+    src: url('./CustomFont-Bold.ttf') format('truetype'),
+         url('./CustomFont-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'CustomFont Mustard Layer';
+    src: url('./CustomFontMustardLayer-Bold.ttf') format('truetype'),
+         url('./CustomFontMustardLayer-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'CustomFont Mustard';
+    src: url('./CustomFontMustard-Bold.ttf') format('truetype'),
+         url('./CustomFontMustard-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    max-width: 1160px;
+    margin: 36px auto;
+    padding: 0 24px;
+    color: #1e293b;
+    background: #f8fafc;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 14px;
+  }
+  .controls label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .controls input[type="color"] {
+    width: 32px;
+    height: 26px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 1px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .variant-toggle {
+    display: inline-flex;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f8fafc;
+  }
+  .variant-btn {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: none;
+    background: transparent;
+    color: #475569;
+    cursor: pointer;
+  }
+  .variant-btn + .variant-btn {
+    border-left: 1px solid #cbd5e1;
+  }
+  .variant-btn.active {
+    background: #0f172a;
+    color: #ffffff;
+  }
+  .presets {
+    display: inline-flex;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .presets button {
+    font-size: 12px;
+    padding: 5px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+  }
+  .presets button:hover {
+    background: #e2e8f0;
+  }
+  .stage {
+    border-radius: 10px;
+    padding: 28px;
+    transition: background-color 0.15s ease;
+  }
+  .specimen-wrap {
+    display: grid;
+  }
+  .specimen {
+    grid-area: 1 / 1;
+    font-family: 'CustomFont', monospace;
+    line-height: 1.28;
+    outline: none;
+    white-space: pre-wrap;
+    word-break: break-word;
+    paint-order: stroke fill;
+  }
+  .specimen-underlay {
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+    display: none;
+  }
+  .specimen-live {
+    z-index: 1;
+    position: relative;
+  }
+  .meta {
+    font-size: 13px;
+    color: #64748b;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #475569;
+    text-decoration: none;
+  }
+  .back-link:hover {
+    color: #0f172a;
+    text-decoration: underline;
+  }
+  h1 {
+    margin-top: 0;
+  }
+  @media (max-width: 640px) {
+    body { margin: 20px auto; padding: 0 14px; }
+    .card { padding: 16px; }
+    .stage { padding: 16px; }
+    .presets { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+  <a class="back-link" href="/">&larr; Websites</a>
+  <h1>Hotdog Font</h1>
+  <p class="meta">OpenType Color Font (COLR/CPAL — native per-shape VectorCraft colors &amp; overlapping strokes embedded)<br/>Drawn glyphs (11): <code>A D E G L N O P R S W</code> <span id="variantNote"></span> &mdash; Click text below to type and test spacing.</p>
+  <div class="card">
+    <div class="controls">
+      <div class="variant-toggle" role="group" aria-label="Font variant">
+        <button type="button" class="variant-btn active" data-family="CustomFont" data-underlay="" data-meta="">Without Mustard</button><button type="button" class="variant-btn" data-family="CustomFont" data-underlay="CustomFont Mustard Layer" data-meta="Layered: CustomFont Mustard Layer behind CustomFont (zero letter overlap)">With Mustard (Layered)</button><button type="button" class="variant-btn" data-family="CustomFont Mustard Layer" data-underlay="" data-meta="11/11 glyphs have Mustard art">Mustard Only</button><button type="button" class="variant-btn" data-family="CustomFont Mustard" data-underlay="" data-meta="11/11 glyphs have Mustard art">With Mustard (Single)</button>
+      </div>
+      <div class="variant-toggle" role="group" aria-label="Font weight">
+        <button type="button" class="variant-btn weight-btn" data-weight="300">Light (9pt)</button><button type="button" class="variant-btn weight-btn active" data-weight="400">Regular (15pt)</button><button type="button" class="variant-btn weight-btn" data-weight="700">Bold (25pt)</button>
+      </div>
+      <label>Size <input id="size" type="range" min="24" max="220" value="110" /> <span id="sizeVal">110px</span></label>
+      <label>Tracking <input id="track" type="range" min="-100" max="30" value="0" /> <span id="trackVal">0px</span></label>
+      <label>Background <input id="bg" type="color" value="#ffffff" /></label>
+      <label>Extra Outer Stroke <input id="strokeColor" type="color" value="#000000" /> <input id="strokeWidth" type="range" min="0" max="24" value="0" /> <span id="strokeVal">0px</span></label>
+      <div class="presets">
+        <button type="button" id="presetLight">Light BG</button>
+        <button type="button" id="presetMustard">Mustard BG</button>
+        <button type="button" id="presetDark">Dark BG</button>
+      </div>
+    </div>
+    <div id="stage" class="stage">
+      <div id="specimenWrap" class="specimen-wrap">
+        <div id="underlay" class="specimen specimen-underlay" aria-hidden="true">ledgewood pass red snappers</div>
+        <div id="live" class="specimen specimen-live" contenteditable="true">ledgewood pass red snappers</div>
+      </div>
+    </div>
+  </div>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="outerStrokeFilter" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"></filter>
+    </defs>
+  </svg>
+  <script>
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const specimenWrap = document.getElementById('specimenWrap');
+    const underlay = document.getElementById('underlay');
+    const live = document.getElementById('live');
+    const stage = document.getElementById('stage');
+    const size = document.getElementById('size');
+    const track = document.getElementById('track');
+    const bg = document.getElementById('bg');
+    const strokeColor = document.getElementById('strokeColor');
+    const strokeWidth = document.getElementById('strokeWidth');
+    const variantNote = document.getElementById('variantNote');
+    const defs = document.querySelector('svg defs');
+    let filterSeq = 0;
+
+    function syncUnderlayText() {
+      underlay.textContent = live.innerText;
+    }
+    live.addEventListener('input', syncUnderlayText);
+
+    function updateOuterStroke(r, color) {
+      // CSS -webkit-text-stroke is ignored by browsers on OpenType COLR/CPAL
+      // color fonts, so render the extra outer stroke via a smooth circular
+      // distance-field SVG filter (feGaussianBlur + anti-aliased alpha curve).
+      if (r <= 0) {
+        specimenWrap.style.filter = 'none';
+        return;
+      }
+      const el = (tag, attrs) => {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+        return node;
+      };
+      const filterId = 'outerStrokeFilter_' + (++filterSeq);
+      const filter = el('filter', {
+        id: filterId,
+        x: '-25%',
+        y: '-25%',
+        width: '150%',
+        height: '150%',
+        'color-interpolation-filters': 'sRGB',
+      });
+      // Isotropic Gaussian blur gives a true circular distance field (no square
+      // morphology corners or discrete offset stepping artifacts).
+      const sigma = Math.max(0.55, r * 0.50);
+      filter.appendChild(el('feGaussianBlur', {
+        in: 'SourceAlpha',
+        stdDeviation: sigma.toFixed(2),
+        result: 'blurred',
+      }));
+      // Sharpen the blurred alpha at ~r px into a crisp anti-aliased silhouette.
+      const slope = Math.max(12, Math.min(34, r * 2.5));
+      const intercept = -(slope * 0.055);
+      const comp = el('feComponentTransfer', { in: 'blurred', result: 'ring' });
+      comp.appendChild(el('feFuncA', {
+        type: 'linear',
+        slope: slope.toFixed(2),
+        intercept: intercept.toFixed(3),
+      }));
+      filter.appendChild(comp);
+      filter.appendChild(el('feFlood', { 'flood-color': color, result: 'strokeFill' }));
+      filter.appendChild(el('feComposite', {
+        in: 'strokeFill',
+        in2: 'ring',
+        operator: 'in',
+        result: 'coloredStroke',
+      }));
+      const finalMerge = el('feMerge', {});
+      finalMerge.appendChild(el('feMergeNode', { in: 'coloredStroke' }));
+      finalMerge.appendChild(el('feMergeNode', { in: 'SourceGraphic' }));
+      filter.appendChild(finalMerge);
+      defs.replaceChildren(filter);
+      specimenWrap.style.filter = `url(#${filterId})`;
+    }
+
+    function applyStyles() {
+      const fs = size.value + 'px';
+      const ls = track.value + 'px';
+      live.style.fontSize = fs;
+      underlay.style.fontSize = fs;
+      document.getElementById('sizeVal').textContent = fs;
+      live.style.letterSpacing = ls;
+      underlay.style.letterSpacing = ls;
+      document.getElementById('trackVal').textContent = ls;
+      stage.style.backgroundColor = bg.value;
+      const sw = Number(strokeWidth.value);
+      updateOuterStroke(sw, strokeColor.value);
+      document.getElementById('strokeVal').textContent = sw + 'px';
+    }
+
+    for (const el of [size, track, bg, strokeColor, strokeWidth]) {
+      el.addEventListener('input', applyStyles);
+    }
+
+    const variantButtons = Array.from(document.querySelectorAll('.variant-btn:not(.weight-btn)'));
+    function selectVariant(btn) {
+      for (const b of variantButtons) b.classList.toggle('active', b === btn);
+      live.style.fontFamily = `'${btn.dataset.family}', monospace`;
+      const ul = btn.dataset.underlay || '';
+      if (ul) {
+        underlay.style.fontFamily = `'${ul}', monospace`;
+        underlay.style.display = 'block';
+        syncUnderlayText();
+      } else {
+        underlay.style.display = 'none';
+      }
+      if (variantNote) {
+        variantNote.textContent = btn.dataset.meta ? `(${btn.dataset.meta})` : '';
+      }
+    }
+    for (const btn of variantButtons) {
+      btn.addEventListener('click', () => selectVariant(btn));
+    }
+    if (variantButtons.length > 0) selectVariant(variantButtons[0]);
+
+    const weightButtons = Array.from(document.querySelectorAll('.weight-btn'));
+    function selectWeight(btn) {
+      for (const b of weightButtons) b.classList.toggle('active', b === btn);
+      const fw = btn.dataset.weight || '400';
+      live.style.fontWeight = fw;
+      underlay.style.fontWeight = fw;
+    }
+    for (const btn of weightButtons) {
+      btn.addEventListener('click', () => selectWeight(btn));
+    }
+    const activeWeightBtn = weightButtons.find((b) => b.classList.contains('active')) || weightButtons[0];
+    if (activeWeightBtn) selectWeight(activeWeightBtn);
+
+    document.getElementById('presetLight').onclick = () => { bg.value = '#ffffff'; applyStyles(); };
+    document.getElementById('presetMustard').onclick = () => { bg.value = '#f5c542'; applyStyles(); };
+    document.getElementById('presetDark').onclick = () => { bg.value = '#111827'; applyStyles(); };
+
+    applyStyles();
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-597HTMW0F3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-597HTMW0F3');
+  </script>
+</body>
+</html>
